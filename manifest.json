@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "失落星船 · ChatGPT WebChat",
+  "description": "失落星船主题，修复深色正文、表格和引用，支持高对比阅读、酸蚀印刷与轻量对话。Alt+Shift+G 打开设置。",
+  "version": "6.0.0",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "失落星船 · 在 ChatGPT 上打开主题设置"
+  },
+  "background": {
+    "service_worker": "action.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "theme.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
